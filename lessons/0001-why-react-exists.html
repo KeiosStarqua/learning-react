@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1 — Why React Exists</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #555;
+      --accent: #087ea4;
+      --accent-light: #e8f4fa;
+      --bg: #faf9f7;
+      --code-bg: #f4f2ee;
+      --border: #e0ddd6;
+      --correct: #1a7f4b;
+      --wrong: #b33;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    .lesson-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 2.25rem 0 0.75rem;
+    }
+    p { margin-bottom: 1rem; }
+    .mission-tag {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+    pre {
+      background: var(--code-bg);
+      padding: 1rem 1.15rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin: 0.75rem 0 1.25rem;
+    }
+    code {
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+    pre code { background: none; padding: 0; }
+    .diagram {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      margin: 1rem 0 1.5rem;
+      background: white;
+      font-size: 0.9rem;
+    }
+    .component-box {
+      display: inline-block;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.35rem 0.75rem;
+      margin: 0.25rem;
+      font-family: "SF Mono", Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    .quiz { margin: 1.5rem 0; }
+    .quiz-question { font-weight: 600; margin-bottom: 0.75rem; }
+    .quiz-options { list-style: none; }
+    .quiz-options li { margin-bottom: 0.5rem; }
+    .quiz-options button {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .quiz-options button:hover { border-color: var(--accent); }
+    .quiz-options button.correct { border-color: var(--correct); background: #edf7f0; }
+    .quiz-options button.wrong { border-color: var(--wrong); background: #fdf0f0; }
+    #quiz-feedback {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      min-height: 1.5rem;
+    }
+    .win-box {
+      border: 2px solid var(--correct);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      margin: 2rem 0;
+      background: #edf7f0;
+    }
+    .win-box h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--correct); }
+    .refs {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    a { color: var(--accent); }
+    .ask-reminder {
+      background: #fff8e6;
+      border-left: 3px solid #e6a817;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <p class="lesson-meta">Lesson 1 of React</p>
+  <h1>Why React Exists</h1>
+
+  <div class="mission-tag">
+    <strong>Your mission:</strong> Build a portfolio, landing pages, and e-commerce — with code you understand. This lesson connects what you already know (HTML) to the problem React solves.
+  </div>
+
+  <h2>You already know half the story</h2>
+  <p>You know HTML and CSS. You can build a page structure and style it. A portfolio hero section might look like this:</p>
+
+  <pre><code>&lt;section class="hero"&gt;
+  &lt;h1&gt;Jane Doe&lt;/h1&gt;
+  &lt;p&gt;CS Student · Web Developer&lt;/p&gt;
+  &lt;a href="#projects"&gt;See my work&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+
+  <p>That works beautifully for a <em>static</em> page — content that never changes after you write it.</p>
+
+  <h2>The problem: real apps change</h2>
+  <p>Imagine your e-commerce site. A user clicks "Add to cart." Suddenly:</p>
+  <ul style="margin: 0 0 1rem 1.25rem;">
+    <li>The cart icon shows <strong>3</strong> instead of <strong>2</strong></li>
+    <li>The "Add to cart" button becomes "Added ✓"</li>
+    <li>The total price updates</li>
+  </ul>
+  <p>With plain HTML, you'd manually find every place that needs updating and rewrite the DOM yourself — error-prone and painful at scale.</p>
+
+  <p><strong>React's core idea:</strong> describe what the UI <em>should look like</em> for the current data, and let React figure out what changed.</p>
+
+  <h2>Components: reusable UI pieces</h2>
+  <p>You already repeat HTML patterns. Three product cards on a shop page? Same structure, different text. In React, you write the pattern <em>once</em> as a <strong>component</strong>:</p>
+
+  <div class="diagram">
+    <p style="margin-bottom: 0.75rem; color: var(--muted);">A landing page as components:</p>
+    <span class="component-box">Navbar</span>
+    <span class="component-box">Hero</span>
+    <span class="component-box">FeatureCard ×3</span>
+    <span class="component-box">Footer</span>
+    <p style="margin-top: 1rem; margin-bottom: 0; font-size: 0.88rem;">Each box is one file, one responsibility — like LEGO bricks for your portfolio.</p>
+  </div>
+
+  <p>This maps directly to your goals: a portfolio <code>ProjectCard</code>, a landing page <code>Hero</code>, a shop <code>ProductCard</code>.</p>
+
+  <h2>Where JavaScript fits (don't panic)</h2>
+  <p>React is a <strong>JavaScript library</strong>. You will need JS — but you don't need to master it first. React uses JSX, which looks almost identical to HTML:</p>
+
+  <pre><code>// This is JSX — notice how familiar it looks
+function Hero() {
+  return (
+    &lt;section className="hero"&gt;
+      &lt;h1&gt;Jane Doe&lt;/h1&gt;
+      &lt;p&gt;CS Student · Web Developer&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+
+  <p>Two small differences from HTML: <code>className</code> instead of <code>class</code>, and <code>{ }</code> curly braces when you want to insert a dynamic value. See the <a href="../reference/html-to-jsx-cheatsheet.html">HTML → JSX cheat sheet</a> when you need it.</p>
+
+  <h2>Practice: spot the components</h2>
+  <p>Look at this portfolio page structure. Which answer best describes how you'd split it into React components?</p>
+
+  <pre><code>&lt;body&gt;
+  &lt;nav&gt;...logo, links...&lt;/nav&gt;
+  &lt;header&gt;...name, tagline, photo...&lt;/header&gt;
+  &lt;section id="projects"&gt;
+    &lt;article&gt;...project 1...&lt;/article&gt;
+    &lt;article&gt;...project 2...&lt;/article&gt;
+    &lt;article&gt;...project 3...&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;footer&gt;...contact, social links...&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+  <div class="quiz">
+    <p class="quiz-question">How would you componentize this page?</p>
+    <ul class="quiz-options" id="quiz-options">
+      <li><button data-answer="wrong">One giant component for the entire page</button></li>
+      <li><button data-answer="correct">Navbar, Hero, ProjectCard (reused 3×), Footer</button></li>
+      <li><button data-answer="wrong">One component per HTML tag (h1, p, a, div…)</button></li>
+      <li><button data-answer="wrong">No components — keep it as one HTML file</button></li>
+    </ul>
+    <p id="quiz-feedback"></p>
+  </div>
+
+  <div class="win-box">
+    <h3>✓ Your win from this lesson</h3>
+    <p style="margin:0;">You can now explain <em>why</em> React exists: static HTML breaks down when UI must react to user actions and data. Components are reusable UI pieces — the LEGO bricks of your portfolio and shop. Next lesson: the JavaScript essentials you need before writing your first component.</p>
+  </div>
+
+  <div class="ask-reminder">
+    <strong>Stuck or curious?</strong> Ask your AI teacher anything about this lesson — "what's a component?", "show me a real portfolio example", "I don't get the cart example." That's what I'm here for.
+  </div>
+
+  <div class="refs">
+    <p><strong>Primary source:</strong> <a href="https://react.dev/learn" target="_blank">react.dev/learn</a> — "UI = f(data)" mental model (React docs, Describing the UI section).</p>
+    <p><strong>Reference:</strong> <a href="../reference/html-to-jsx-cheatsheet.html">HTML → JSX Cheat Sheet</a></p>
+    <p><strong>Next:</strong> Lesson 2 — JavaScript essentials for React (variables, functions, arrays)</p>
+  </div>
+
+  <script>
+    const options = document.getElementById('quiz-options');
+    const feedback = document.getElementById('quiz-feedback');
+    options.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.classList.contains('correct') || btn.classList.contains('wrong')) return;
+      options.querySelectorAll('button').forEach(b => b.disabled = true);
+      if (btn.dataset.answer === 'correct') {
+        btn.classList.add('correct');
+        feedback.textContent = 'Correct. Reuse ProjectCard three times — same component, different project data. That is the component mindset.';
+        feedback.style.color = 'var(--correct)';
+      } else {
+        btn.classList.add('wrong');
+        options.querySelector('[data-answer="correct"]').classList.add('correct');
+        feedback.textContent = 'Not quite. Think "reusable chunks" — Navbar once, ProjectCard reused for each project, Footer once.';
+        feedback.style.color = 'var(--wrong)';
+      }
+    });
+  </script>
+</body>
+</html>

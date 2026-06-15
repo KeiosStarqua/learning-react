@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML → JSX Cheat Sheet</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #555;
+      --accent: #087ea4;
+      --bg: #faf9f7;
+      --code-bg: #f4f2ee;
+      --border: #e0ddd6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 2rem 0 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.5rem; font-size: 0.92rem; }
+    th { text-align: left; font-weight: 600; padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--border); }
+    td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    code {
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+    pre {
+      background: var(--code-bg);
+      padding: 1rem 1.15rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin: 0.75rem 0 1.25rem;
+    }
+    pre code { background: none; padding: 0; }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      margin: 1rem 0;
+    }
+    a { color: var(--accent); }
+    footer { margin-top: 3rem; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>HTML → JSX Cheat Sheet</h1>
+  <p class="subtitle">Quick reference for when JSX looks almost like HTML — but isn't quite.</p>
+
+  <h2>What stays the same</h2>
+  <table>
+    <tr><th>HTML</th><th>JSX</th></tr>
+    <tr><td><code>&lt;div&gt;</code></td><td><code>&lt;div&gt;</code></td></tr>
+    <tr><td><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></td><td><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></td></tr>
+    <tr><td><code>class="card"</code></td><td><code>className="card"</code> ← renamed</td></tr>
+    <tr><td><code>&lt;img src="logo.png" alt="Logo"&gt;</code></td><td>Same, but must self-close: <code>&lt;img src="..." alt="..." /&gt;</code></td></tr>
+  </table>
+
+  <h2>What's different</h2>
+  <table>
+    <tr><th>Rule</th><th>Example</th></tr>
+    <tr><td>Use <code>className</code> not <code>class</code></td><td><code>&lt;section className="hero"&gt;</code></td></tr>
+    <tr><td>Close every tag</td><td><code>&lt;br /&gt;</code> not <code>&lt;br&gt;</code></td></tr>
+    <tr><td>One root element per return</td><td>Wrap siblings in <code>&lt;&gt;...&lt;/&gt;</code> (fragment)</td></tr>
+    <tr><td>Curly braces for JavaScript</td><td><code>&lt;p&gt;{userName}&lt;/p&gt;</code></td></tr>
+    <tr><td>Style is an object</td><td><code>style={{ color: 'red' }}</code></td></tr>
+  </table>
+
+  <h2>Embedding values</h2>
+  <pre><code>&lt;!-- HTML: static text only --&gt;
+&lt;h1&gt;Welcome&lt;/h1&gt;
+
+&lt;!-- JSX: insert a variable --&gt;
+&lt;h1&gt;Welcome, {name}&lt;/h1&gt;
+
+&lt;!-- JSX: insert the result of an expression --&gt;
+&lt;p&gt;Items in cart: {cart.length}&lt;/p&gt;</code></pre>
+
+  <p class="note">Anything inside <code>{ }</code> is JavaScript. Outside the braces, it's JSX (HTML-like markup).</p>
+
+  <h2>When to use this sheet</h2>
+  <ul style="margin-left: 1.25rem; margin-top: 0.5rem;">
+    <li>Writing your first React component</li>
+    <li>Converting a static HTML mockup into JSX</li>
+    <li>Debugging "class is reserved" or "adjacent JSX elements" errors</li>
+  </ul>
+
+  <footer>
+    Part of <a href="../MISSION.md">React learning workspace</a> ·
+    <a href="../lessons/0001-why-react-exists.html">Lesson 1</a>
+  </footer>
+</body>
+</html>
